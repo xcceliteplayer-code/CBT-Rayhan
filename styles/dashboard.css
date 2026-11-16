@@ -1,16 +1,12 @@
-/* ===== Results · Enterprise ===== */
+/* ===== Results ===== */
 .result-container {
   min-height: 100vh;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: var(--space-6);
-  background: var(--navy);
-  background-image:
-    radial-gradient(ellipse at 30% 20%, rgb(37 99 235 / 0.2) 0%, transparent 50%),
-    radial-gradient(ellipse at 70% 80%, rgb(22 163 106 / 0.1) 0%, transparent 40%);
+  background: linear-gradient(160deg, #0c1414 0%, #134e4a 50%, #0d9488 100%);
 }
-
 .result-card {
   background: var(--surface);
   border-radius: var(--radius-lg);
@@ -20,8 +16,8 @@
   box-shadow: var(--shadow-lg);
   text-align: center;
   border: 1px solid rgb(255 255 255 / 0.06);
+  animation: scaleIn 0.25s ease;
 }
-
 .result-header h2 {
   font-size: var(--fs-2xl);
   font-weight: 700;
@@ -35,28 +31,49 @@
   font-size: var(--fs-sm);
 }
 
-.score-circle {
-  width: 136px;
-  height: 136px;
+.score-ring-wrap {
+  position: relative;
+  width: 148px;
+  height: 148px;
   margin: 0 auto var(--space-6);
-  border-radius: 50%;
-  background: linear-gradient(145deg, var(--navy), var(--primary));
+}
+.score-ring-wrap svg {
+  width: 148px;
+  height: 148px;
+  transform: rotate(-90deg);
+}
+.score-ring-bg {
+  fill: none;
+  stroke: var(--border);
+  stroke-width: 10;
+}
+.score-ring-fg {
+  fill: none;
+  stroke: var(--primary);
+  stroke-width: 10;
+  stroke-linecap: round;
+  stroke-dasharray: 408;
+  stroke-dashoffset: 408;
+  transition: stroke-dashoffset 1s ease;
+}
+.score-ring-center {
+  position: absolute;
+  inset: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  color: #fff;
-  box-shadow: 0 8px 24px rgb(37 99 235 / 0.3);
 }
 .score-value {
   font-size: 2.5rem;
   font-weight: 800;
   line-height: 1;
   letter-spacing: -0.03em;
+  color: var(--text-strong);
 }
 .score-label {
   font-size: var(--fs-xs);
-  opacity: 0.85;
+  color: var(--text-muted);
   margin-top: 4px;
   font-weight: 500;
   text-transform: uppercase;
@@ -114,3 +131,9 @@
 .detail-row.empty { color: var(--text-muted); }
 
 .result-actions { display: flex; justify-content: center; }
+.result-demo-note {
+  margin-top: var(--space-4);
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+  line-height: 1.45;
+}

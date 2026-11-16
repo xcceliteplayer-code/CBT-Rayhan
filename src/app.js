@@ -175,7 +175,6 @@ function closeProctorWarning() {
 }
 
 function setSaveStatus(state) {
-  // state: 'saved' | 'saving' | 'error'
   const el = $('#save-status');
   const text = $('#save-status-text');
   if (!el || !text) return;
@@ -185,6 +184,28 @@ function setSaveStatus(state) {
     state === 'saving' ? 'Menyimpan…' :
     state === 'error' ? 'Gagal menyimpan' :
     'Tersimpan';
+  if (state === 'error') showToast('Gagal menyimpan jawaban', 'error');
+}
+
+function showToast(message, type = 'success') {
+  const host = $('#toast-host');
+  if (!host) return;
+  const el = document.createElement('div');
+  el.className = 'toast ' + type;
+  el.textContent = message;
+  host.appendChild(el);
+  setTimeout(() => {
+    el.style.opacity = '0';
+    el.style.transition = 'opacity 0.2s';
+    setTimeout(() => el.remove(), 200);
+  }, 1800);
+}
+
+function updateProgressBar() {
+  const bar = $('#exam-progress-bar');
+  if (!bar || !examSession || !questions.length) return;
+  const pct = (Object.keys(examSession.answers).length / questions.length) * 100;
+  bar.style.width = pct + '%';
 }
 
 function updateNavSummary() {
@@ -198,8 +219,41 @@ function updateNavSummary() {
     `<strong>${answered}</strong> dari ${total} terjawab · ` +
     `<strong>${pending}</strong> belum` +
     (flagged ? ` · <strong>${flagged}</strong> ragu` : '');
+  updateProgressBar();
 }
 
+
+
+function onExamKeydown(e) {
+  if (!$('#page-exam')?.classList.contains('active')) return;
+  if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+  if ($('#modal-finish') && !$('#modal-finish').hidden) return;
+  if ($('#modal-finish-2') && !$('#modal-finish-2').hidden) return;
+  if ($('#proctor-warning') && !$('#proctor-warning').hidden) return;
+
+  const key = e.key.toLowerCase();
+  if (['a', 'b', 'c', 'd', 'e', '1', '2', '3', '4', '5'].includes(key)) {
+    e.preventDefault();
+    const map = { a: 'A', b: 'B', c: 'C', d: 'D', e: 'E', '1': 'A', '2': 'B', '3': 'C', '4': 'D', '5': 'E' };
+    const q = questions[currentIndex];
+    if (!q) return;
+    const ok = setAnswer(examSession, q.id, map[key]);
+    setSaveStatus(ok ? 'saved' : 'error');
+    renderNav();
+    renderQuestion();
+    return;
+  }
+  if (key === 'arrowleft' || key === 'arrowup') {
+    e.preventDefault();
+    navigate(-1);
+  } else if (key === 'arrowright' || key === 'arrowdown') {
+    e.preventDefault();
+    navigate(1);
+  } else if (key === 'f') {
+    e.preventDefault();
+    onToggleFlag();
+  }
+}
 
 // ========== LOGIN ==========
 function bindEvents() {
@@ -227,6 +281,18 @@ function bindEvents() {
   $('#btn-fullscreen')?.addEventListener('click', () => requestFullscreen());
   $('#btn-back-home')?.addEventListener('click', onBackHome);
   $('#btn-proctor-ok')?.addEventListener('click', closeProctorWarning);
+  $('#btn-fill-demo')?.addEventListener('click', () => {
+    const n = $('#nisn');
+    const p = $('#password');
+    if (n) n.value = '123456789';
+    if (p) p.value = '1234';
+    showToast('Akun demo diisi', 'success');
+  });
+  $('#btn-nav-toggle')?.addEventListener('click', () => {
+    $('#nav-panel')?.classList.toggle('collapsed');
+  });
+  document.addEventListener('keydown', onExamKeydown);
+
   $('#btn-toggle-pw')?.addEventListener('click', () => {
     const inp = $('#password');
     if (!inp) return;
@@ -422,6 +488,12 @@ function renderQuestion() {
 
   $('#q-number').textContent = `Soal ${q.number} dari ${questions.length}`;
   $('#question-text').textContent = q.text;
+  const body = $('#question-body');
+  if (body) {
+    body.classList.remove('question-enter');
+    void body.offsetWidth;
+    body.classList.add('question-enter');
+  }
 
   const list = $('#options-list');
   list.innerHTML = '';
@@ -572,18 +644,41 @@ async function doFinish() {
 
 
 function showResult(result) {
-  $('#score-value').textContent = result.score;
+  document.title = 'Hasil Ujian · CBT Demo';
+  $('#score-value').textContent = '0';
   $('#stat-correct').textContent = result.correct;
   $('#stat-wrong').textContent = result.wrong;
   $('#stat-empty').textContent = result.empty;
   $('#stat-total').textContent = result.details.length;
   $('#result-subject').textContent = result.subject || examSession?.subject || '';
 
+  const ring = $('#score-ring');
+  if (ring) {
+    const circ = 2 * Math.PI * 65;
+    ring.style.strokeDasharray = String(circ);
+    ring.style.strokeDashoffset = String(circ);
+    requestAnimationFrame(() => {
+      ring.style.strokeDashoffset = String(circ - (result.score / 100) * circ);
+    });
+  }
+
+  const target = result.score;
+  const el = $('#score-value');
+  const start = performance.now();
+  const dur = 900;
+  function tick(now) {
+    const t = Math.min(1, (now - start) / dur);
+    const eased = 1 - Math.pow(1 - t, 3);
+    if (el) el.textContent = String(Math.round(target * eased));
+    if (t < 1) requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+
   const detail = $('#result-detail');
   const violationNote =
     result.violations > 0
       ? `<div class="detail-row wrong" style="margin-bottom:0.5rem;font-weight:600">
-           ⚠ Pelanggaran proctor: ${result.violations} kali
+           Pelanggaran proctor: ${result.violations} kali
          </div>`
       : '';
 
@@ -598,7 +693,7 @@ function showResult(result) {
           d.status === 'correct'
             ? '✓ Benar'
             : d.status === 'wrong'
-            ? `✗ Salah (Kunci: ${d.correct})`
+            ? '✗ Salah (Kunci: ' + d.correct + ')'
             : '— Kosong'
         }</span>
       </div>`

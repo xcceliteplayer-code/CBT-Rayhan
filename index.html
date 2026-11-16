@@ -4,9 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CBT Smart Exam · Demo Edition</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles/base.css" />
   <link rel="stylesheet" href="styles/login.css" />
   <link rel="stylesheet" href="styles/exam.css" />
@@ -14,89 +11,98 @@
   <link rel="stylesheet" href="styles/responsive.css" />
 </head>
 <body>
-  
-    <!-- User-Agent gate -->
-    <div id="ua-block" class="ua-block" hidden>
-      <div class="ua-block-card">
-        <div class="ua-block-icon">🔒</div>
-        <h2>Akses Ditolak</h2>
-        <p>Aplikasi ujian ini hanya dapat dibuka melalui browser yang diizinkan.</p>
-                <p class="ua-block-hint">Hubungi admin lab / proktor jika Anda memakai perangkat sekolah yang sah.</p>
+  <div id="ua-block" class="ua-block" hidden>
+    <div class="ua-block-card">
+      <div class="ua-block-icon">
+        <svg class="icon-lg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
       </div>
+      <h2>Akses Ditolak</h2>
+      <p>Aplikasi ujian ini hanya dapat dibuka melalui browser yang diizinkan oleh sekolah.</p>
+      <p class="ua-block-hint">Hubungi admin lab / proktor jika Anda memakai perangkat sekolah yang sah.</p>
     </div>
+  </div>
 
   <div id="app">
-    <!-- Login Page -->
+    <!-- LOGIN -->
     <section id="page-login" class="page active">
       <div class="login-container">
-        <div class="login-card">
-          <div class="brand">
-            <div class="logo">CBT</div>
+        <aside class="login-brand-panel">
+          <div class="login-brand-inner">
+            <div class="logo-mark">CBT</div>
             <h1>CBT Smart Exam</h1>
-            <p class="subtitle">Computer Based Test · Demo Edition</p>
-            <span class="badge">DEMO</span>
+            <p class="lead">Simulasi ujian berbasis komputer untuk sekolah. Desain modern, fokus, dan jujur soal batasannya.</p>
+            <ul class="feature-list">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                Deteksi pelanggaran tingkat browser
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                Timer berbasis deadline
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                Jawaban tersimpan lokal di perangkat
+              </li>
+            </ul>
           </div>
-          <p class="portal-title">Portal Peserta Ujian</p>
-          <p class="portal-desc">Simulasi sistem ujian berbasis komputer untuk sekolah.</p>
+        </aside>
+        <div class="login-form-panel">
+          <div class="login-form-inner">
+            <span class="login-badge">DEMO</span>
+            <p class="portal-title">Portal Peserta</p>
+            <p class="portal-desc">Masuk dengan NISN dan password untuk memulai simulasi.</p>
 
-          <form id="login-form" autocomplete="off">
-            <div class="form-group">
-              <label for="nisn">NISN</label>
-              <input type="text" id="nisn" name="nisn" placeholder="Masukkan NISN" maxlength="12" inputmode="numeric" pattern="[0-9]*" autocomplete="username" required />
-            </div>
-            <div class="form-group">
-              <label for="password">Password</label>
-              <div class="password-wrap"><input type="password" id="password" name="password" placeholder="Masukkan password" autocomplete="current-password" required /><button type="button" class="btn-eye" id="btn-toggle-pw" aria-label="Tampilkan password">👁</button></div>
-            </div>
-            <div id="login-error" class="error-message" role="alert" hidden></div>
-            <button type="submit" class="btn btn-primary btn-block" id="btn-login">
-              Masuk
+            <form id="login-form" autocomplete="off">
+              <div class="form-group has-icon">
+                <label for="nisn">NISN</label>
+                <svg class="field-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                <input type="text" id="nisn" name="nisn" placeholder="Masukkan NISN" maxlength="12" inputmode="numeric" pattern="[0-9]*" autocomplete="username" required />
+              </div>
+              <div class="form-group has-icon">
+                <label for="password">Password</label>
+                <svg class="field-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                <div class="password-wrap">
+                  <input type="password" id="password" name="password" placeholder="Masukkan password" autocomplete="current-password" required />
+                  <button type="button" class="btn-eye" id="btn-toggle-pw" aria-label="Tampilkan password">
+                    <svg class="icon" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                  </button>
+                </div>
+              </div>
+              <div id="login-error" class="error-message" role="alert" hidden></div>
+              <button type="submit" class="btn btn-primary btn-block" id="btn-login">Masuk</button>
+            </form>
+
+            <button type="button" class="demo-chip" id="btn-fill-demo" title="Isi akun demo">
+              Isi otomatis akun demo
             </button>
-          </form>
 
-          <div class="demo-info">
-            <p><strong>Akun Demo</strong></p>
-            <p>NISN: <code>123456789</code></p>
-            <p>Password: <code>1234</code></p>
+            <div class="security-notice">
+              <strong>Batas demo:</strong> ini deteksi &amp; penangkal tingkat browser, bukan keamanan ujian sungguhan.
+              Kunci jawaban, skor, dan waktu dapat dimanipulasi dari sisi klien. Produksi membutuhkan validasi server + kiosk (mis. SEB).
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Confirmation Page -->
+    <!-- CONFIRM -->
     <section id="page-confirm" class="page">
       <div class="confirm-container">
         <div class="confirm-card">
           <div class="confirm-header">
             <h2>Konfirmasi Peserta</h2>
-            <p>Pastikan data berikut sudah benar sebelum memulai ujian.</p>
+            <p>Periksa data, pilih mapel, lalu setujui ketentuan sebelum mulai.</p>
           </div>
 
           <div class="participant-info">
-            <div class="avatar-box">
-              <div class="avatar" id="participant-avatar">PD</div>
-            </div>
+            <div class="avatar-box"><div class="avatar" id="participant-avatar">PD</div></div>
             <div class="info-grid">
-              <div class="info-item">
-                <span class="label">Nama Peserta</span>
-                <span class="value" id="conf-name">Peserta Demo</span>
-              </div>
-              <div class="info-item">
-                <span class="label">NISN</span>
-                <span class="value" id="conf-nisn">123456789</span>
-              </div>
-              <div class="info-item">
-                <span class="label">Jumlah Soal</span>
-                <span class="value" id="conf-total">20</span>
-              </div>
-              <div class="info-item">
-                <span class="label">Durasi</span>
-                <span class="value" id="conf-duration">60 menit</span>
-              </div>
-              <div class="info-item">
-                <span class="label">Status Ujian</span>
-                <span class="value status-badge" id="conf-status">Belum dimulai</span>
-              </div>
+              <div class="info-item"><span class="label">Nama Peserta</span><span class="value" id="conf-name">Peserta Demo</span></div>
+              <div class="info-item"><span class="label">NISN</span><span class="value" id="conf-nisn">123456789</span></div>
+              <div class="info-item"><span class="label">Jumlah Soal</span><span class="value" id="conf-total">20</span></div>
+              <div class="info-item"><span class="label">Durasi</span><span class="value" id="conf-duration">60 menit</span></div>
+              <div class="info-item"><span class="label">Status</span><span class="value status-badge" id="conf-status">Belum dimulai</span></div>
             </div>
           </div>
 
@@ -108,12 +114,36 @@
 
           <div class="terms-box">
             <p class="terms-title">Ketentuan ujian</p>
-            <ul class="terms-list">
-              <li>Ujian berjalan dalam mode layar penuh. Keluar dari layar penuh, berpindah tab atau aplikasi, serta menyalin/menempel dicatat sebagai pelanggaran.</li>
-              <li>Pelanggaran ke-1 sampai ke-3 menampilkan peringatan. Pelanggaran ke-4 mengakhiri ujian dan jawaban yang sudah ada dikumpulkan otomatis.</li>
-              <li>Waktu tetap berjalan walaupun halaman dimuat ulang.</li>
-              <li>Jawaban yang sudah dikumpulkan dikunci dan tidak dapat diubah.</li>
-            </ul>
+            <div class="terms-cards">
+              <div class="terms-card">
+                <strong>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                  Layar penuh
+                </strong>
+                Keluar fullscreen, pindah tab, atau salin/tempel dicatat sebagai pelanggaran.
+              </div>
+              <div class="terms-card">
+                <strong>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                  3 peringatan
+                </strong>
+                Peringatan 1–3. Pelanggaran ke-4 mengakhiri ujian; jawaban terkumpul otomatis.
+              </div>
+              <div class="terms-card">
+                <strong>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                  Waktu tetap jalan
+                </strong>
+                Timer berbasis deadline — tetap berjalan meski halaman dimuat ulang.
+              </div>
+              <div class="terms-card">
+                <strong>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                  Jawaban dikunci
+                </strong>
+                Setelah dikumpulkan, jawaban tidak dapat diubah.
+              </div>
+            </div>
             <label class="checkbox-label">
               <input type="checkbox" id="agree-terms" />
               <span>Saya telah membaca dan menyetujui ketentuan di atas.</span>
@@ -122,22 +152,20 @@
 
           <div class="confirm-actions">
             <button type="button" class="btn btn-secondary" id="btn-logout">Keluar</button>
-            <button type="button" class="btn btn-primary" id="btn-start-exam" disabled>
-              MULAI UJIAN
-            </button>
+            <button type="button" class="btn btn-primary" id="btn-start-exam" disabled>Mulai Ujian</button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Exam Dashboard -->
+    <!-- EXAM -->
     <section id="page-exam" class="page">
       <header class="exam-header">
         <div class="header-left">
-          <div class="header-avatar" id="exam-avatar" aria-hidden="true">PD</div>
+          <div class="header-avatar" id="exam-avatar">PD</div>
           <div class="header-identity">
-            <span class="exam-brand">ExamCore</span>
-            <span class="exam-title">Ujian Matematika</span>
+            <span class="exam-brand">CBT Smart Exam · DEMO</span>
+            <span class="exam-title">Ujian</span>
             <span class="participant-name" id="exam-participant-name">Peserta Demo</span>
           </div>
         </div>
@@ -146,33 +174,42 @@
             <span class="timer-label">Sisa waktu</span>
             <span class="timer-value" id="timer-display">60:00</span>
           </div>
-          <div class="save-status saved" id="save-status" title="Status penyimpanan">
+          <div class="save-status saved" id="save-status">
             <span class="dot"></span>
             <span id="save-status-text">Tersimpan</span>
           </div>
         </div>
         <div class="header-right">
-          <div class="font-controls" title="Ukuran teks soal">
+          <div class="font-controls">
             <button type="button" class="btn btn-sm btn-outline" id="btn-font-dec" aria-label="Perkecil teks">A−</button>
             <button type="button" class="btn btn-sm btn-outline" id="btn-font-inc" aria-label="Perbesar teks">A+</button>
           </div>
-          <button type="button" class="btn btn-sm btn-outline" id="btn-theme" title="Mode gelap/terang" aria-label="Ganti tema">◐</button>
-          <button type="button" class="btn btn-sm btn-outline" id="btn-fullscreen" title="Layar Penuh" aria-label="Layar penuh">⛶</button>
+          <button type="button" class="btn btn-sm btn-outline" id="btn-nav-toggle" title="Panel navigasi" aria-label="Panel navigasi">☰</button>
+          <button type="button" class="btn btn-sm btn-outline" id="btn-theme" title="Tema" aria-label="Ganti tema">
+            <svg class="icon-sm" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+          <button type="button" class="btn btn-sm btn-outline" id="btn-fullscreen" title="Layar penuh" aria-label="Layar penuh">
+            <svg class="icon-sm" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+          </button>
           <button type="button" class="btn btn-sm btn-danger" id="btn-finish">Kumpulkan</button>
         </div>
       </header>
+      <div class="exam-progress" aria-hidden="true"><div class="exam-progress-bar" id="exam-progress-bar"></div></div>
 
       <main class="exam-main">
-        <aside class="nav-panel">
+        <aside class="nav-panel" id="nav-panel">
           <h3>Navigasi soal</h3>
           <div class="nav-grid" id="nav-grid"></div>
-          <p class="nav-summary" id="nav-summary">0 terjawab · 1 aktif · 20 belum</p>
+          <p class="nav-summary" id="nav-summary">0 dari 20 terjawab · 20 belum</p>
           <div class="nav-legend">
             <div><span class="dot gray"></span> Belum</div>
             <div><span class="dot green"></span> Dijawab</div>
             <div><span class="dot yellow"></span> Ragu</div>
             <div><span class="dot blue"></span> Aktif</div>
           </div>
+          <p class="nav-shortcuts">
+            <kbd>A</kbd>–<kbd>E</kbd> pilih · <kbd>←</kbd><kbd>→</kbd> pindah · <kbd>F</kbd> ragu
+          </p>
         </aside>
 
         <section class="question-panel">
@@ -185,52 +222,49 @@
               <span id="flag-text">Tandai ragu</span>
             </button>
           </div>
-
           <div class="question-body" id="question-body">
             <p class="question-text" id="question-text">Memuat soal...</p>
           </div>
-
           <div class="options-list" id="options-list"></div>
-
           <div class="question-nav">
             <button type="button" class="btn btn-secondary" id="btn-prev" disabled>← Sebelumnya</button>
             <button type="button" class="btn btn-primary" id="btn-next">Selanjutnya →</button>
           </div>
         </section>
       </main>
+      <div class="demo-exam-badge">DEMO · BUKAN UJIAN RESMI</div>
     </section>
 
-    <!-- Proctor Warning Overlay -->
+    <!-- Proctor -->
     <div id="proctor-warning" class="proctor-overlay" role="alertdialog" aria-modal="true" hidden>
       <div class="proctor-card">
-        <div class="proctor-icon">⚠</div>
+        <div class="proctor-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </div>
         <h3 id="proctor-title">Peringatan 1/3</h3>
         <p id="proctor-message">Aktivitas mencurigakan terdeteksi.</p>
         <p class="proctor-count">Jumlah pelanggaran: <strong id="proctor-count">0</strong></p>
-        <p class="proctor-hint">Kembali ke ujian segera. Jika pelanggaran lebih dari 3 kali, sesi ujian akan diakhiri otomatis tanpa kompromi.</p>
+        <p class="proctor-hint">Kembali ke ujian. Pelanggaran ke-4 mengakhiri sesi secara otomatis.</p>
         <button type="button" class="btn btn-primary" id="btn-proctor-ok">Saya Mengerti — Kembali ke Ujian</button>
       </div>
     </div>
 
-    <!-- Finish Confirmation Modal -->
+    <!-- Finish modals -->
     <div id="modal-finish" class="modal" role="dialog" aria-modal="true" aria-labelledby="finish-title" hidden>
       <div class="modal-content">
         <h3 id="finish-title">Konfirmasi Selesai Ujian</h3>
         <p id="finish-summary">Anda telah menjawab 0 dari 20 soal.</p>
-        <p class="warning">Setelah dikonfirmasi, jawaban akan dikunci dan tidak dapat diubah.</p>
+        <p class="warning">Setelah dikonfirmasi, jawaban akan dikunci.</p>
         <div class="modal-actions">
           <button type="button" class="btn btn-secondary" id="btn-cancel-finish">Batal</button>
-          <button type="button" class="btn btn-danger" id="btn-confirm-finish">Ya, Selesaikan</button>
+          <button type="button" class="btn btn-danger" id="btn-confirm-finish">Lanjut</button>
         </div>
       </div>
     </div>
-
-
-    <!-- Second Confirm -->
     <div id="modal-finish-2" class="modal" role="dialog" aria-modal="true" aria-labelledby="finish2-title" hidden>
       <div class="modal-content">
         <h3 id="finish2-title">Konfirmasi Akhir</h3>
-        <p>Ketik <strong>SELESAI</strong> di kolom di bawah untuk mengunci dan mengumpulkan jawaban.</p>
+        <p>Ketik <strong>SELESAI</strong> untuk mengunci dan mengumpulkan jawaban.</p>
         <div class="form-group" style="margin-top:1rem;text-align:left">
           <label for="finish-keyword">Kata kunci konfirmasi</label>
           <input type="text" id="finish-keyword" placeholder="Ketik SELESAI" autocomplete="off" />
@@ -243,7 +277,7 @@
       </div>
     </div>
 
-    <!-- Results Page -->
+    <!-- RESULT -->
     <section id="page-result" class="page">
       <div class="result-container">
         <div class="result-card">
@@ -251,41 +285,33 @@
             <h2>Hasil Ujian</h2>
             <p id="result-subject">Matematika</p>
           </div>
-
-          <div class="score-circle">
-            <div class="score-value" id="score-value">0</div>
-            <div class="score-label">Nilai</div>
+          <div class="score-ring-wrap">
+            <svg viewBox="0 0 140 140" aria-hidden="true">
+              <circle class="score-ring-bg" cx="70" cy="70" r="65" />
+              <circle class="score-ring-fg" id="score-ring" cx="70" cy="70" r="65" />
+            </svg>
+            <div class="score-ring-center">
+              <div class="score-value" id="score-value">0</div>
+              <div class="score-label">Nilai</div>
+            </div>
           </div>
-
           <div class="result-stats">
-            <div class="stat">
-              <span class="stat-value" id="stat-correct">0</span>
-              <span class="stat-label">Benar</span>
-            </div>
-            <div class="stat">
-              <span class="stat-value" id="stat-wrong">0</span>
-              <span class="stat-label">Salah</span>
-            </div>
-            <div class="stat">
-              <span class="stat-value" id="stat-empty">0</span>
-              <span class="stat-label">Kosong</span>
-            </div>
-            <div class="stat">
-              <span class="stat-value" id="stat-total">20</span>
-              <span class="stat-label">Total</span>
-            </div>
+            <div class="stat"><span class="stat-value" id="stat-correct">0</span><span class="stat-label">Benar</span></div>
+            <div class="stat"><span class="stat-value" id="stat-wrong">0</span><span class="stat-label">Salah</span></div>
+            <div class="stat"><span class="stat-value" id="stat-empty">0</span><span class="stat-label">Kosong</span></div>
+            <div class="stat"><span class="stat-value" id="stat-total">20</span><span class="stat-label">Total</span></div>
           </div>
-
           <div class="result-detail" id="result-detail"></div>
-
           <div class="result-actions">
             <button type="button" class="btn btn-primary" id="btn-back-home">Kembali ke Beranda</button>
           </div>
+          <p class="result-demo-note">Demo klien: skor dihitung di browser. Produksi harus menilai di server.</p>
         </div>
       </div>
     </section>
   </div>
 
+  <div class="toast-host" id="toast-host" aria-live="polite"></div>
   <script type="module" src="src/app.js"></script>
 </body>
 </html>
