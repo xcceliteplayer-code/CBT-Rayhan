@@ -21,8 +21,6 @@ python -m http.server 8080
 
 Buka `http://localhost:8080`.
 
-Aplikasi memeriksa User-Agent (string khusus perangkat lab). Untuk uji di browser biasa, set UA kustom lewat DevTools → Network conditions.
-
 ## Yang sudah ada
 
 - Login, konfirmasi, multi mapel, dashboard soal, timer deadline, ragu-ragu, kumpul berlapis
@@ -37,7 +35,6 @@ Ini **bukan** klaim “aman”. Validasi di browser dapat dilewati:
 - Kunci jawaban ada di klien (`seed.js`)
 - `sessionStorage` / IndexedDB dapat diedit
 - Proctor dapat dimatikan dari console
-- User-Agent mudah dipalsukan
 - Ujian demo bisa diulang
 
 Untuk ujian sungguhan: kunci & skor di **server**, soal tanpa jawaban, token sesi, dan idealnya kiosk (Safe Exam Browser / Electron lockdown).

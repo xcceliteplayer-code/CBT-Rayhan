@@ -343,34 +343,6 @@ code {
 .proctor-hint { font-size: var(--fs-xs) !important; color: var(--text-muted) !important; margin-bottom: var(--space-5) !important; }
 .proctor-card .btn { width: 100%; }
 
-/* UA block */
-.ua-block {
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  background: #0c1414;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 1.5rem;
-}
-.ua-block[hidden] { display: none; }
-.ua-block-card {
-  background: #fff;
-  border-radius: 16px;
-  padding: 2rem 1.75rem;
-  max-width: 420px;
-  width: 100%;
-  text-align: center;
-  box-shadow: var(--shadow-lg);
-  border: 2px solid var(--error);
-}
-.ua-block-icon { margin-bottom: 0.75rem; color: var(--error); }
-.ua-block-icon svg { width: 36px; height: 36px; }
-.ua-block-card h2 { color: #991b1b; font-size: 1.375rem; font-weight: 700; margin-bottom: 0.75rem; }
-.ua-block-card p { color: #3d4f4f; font-size: 0.9375rem; margin-bottom: 0.5rem; line-height: 1.5; }
-.ua-block-hint { font-size: 0.8125rem !important; color: #5a6e6e !important; margin-top: 0.75rem !important; }
-
 /* Demo / security notice */
 .security-notice {
   margin-top: var(--space-4);
