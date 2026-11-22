@@ -2,8 +2,19 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>CBT Smart Exam · Demo Edition</title>
+  <style>
+    html, body { margin: 0; min-height: 100%; background: #f4f7f7; color: #0f1f1f; font-family: system-ui, sans-serif; }
+    #boot-error {
+      display: none; position: fixed; inset: 0; z-index: 99999;
+      background: #0f1f1f; color: #fff; padding: 24px; align-items: center; justify-content: center; text-align: center;
+    }
+    #boot-error.show { display: flex; }
+    #boot-error h1 { font-size: 1.25rem; margin: 0 0 12px; }
+    #boot-error p { opacity: 0.85; line-height: 1.5; font-size: 0.95rem; max-width: 360px; margin: 0 auto 8px; }
+    #boot-error code { background: #333; padding: 2px 6px; border-radius: 4px; }
+  </style>
   <link rel="stylesheet" href="styles/base.css" />
   <link rel="stylesheet" href="styles/login.css" />
   <link rel="stylesheet" href="styles/exam.css" />
@@ -11,6 +22,15 @@
   <link rel="stylesheet" href="styles/responsive.css" />
 </head>
 <body>
+  <div id="boot-error" role="alert">
+    <div>
+      <h1>Aplikasi tidak bisa dimuat</h1>
+      <p>Jangan buka file HTML langsung dari folder. ES Modules tidak berjalan di <code>file://</code> pada banyak HP.</p>
+      <p>Jalankan lewat server lokal, lalu buka alamatnya di HP (satu Wi‑Fi):</p>
+      <p><code>python -m http.server 8080</code></p>
+      <p>Lalu di HP buka <code>http://IP-KOMPUTER:8080</code></p>
+    </div>
+  </div>
   <div id="app">
     <!-- LOGIN -->
     <section id="page-login" class="page active">

@@ -696,4 +696,24 @@ function onBackHome() {
 
 
 // Start
-init().catch(console.error);
+init()
+  .then(() => { window.__CBT_BOOTED = true; })
+  .catch((err) => {
+    console.error(err);
+    window.__CBT_BOOTED = false;
+    const el = document.getElementById('boot-error');
+    if (el) {
+      el.classList.add('show');
+      const p = el.querySelector('p');
+      if (p) p.textContent = 'Error: ' + (err && err.message ? err.message : String(err));
+    }
+  });
+
+// Jika modul gagal total (file://), tampilkan panduan
+setTimeout(() => {
+  if (!window.__CBT_BOOTED) {
+    const el = document.getElementById('boot-error');
+    if (el) el.classList.add('show');
+  }
+}, 2500);
+

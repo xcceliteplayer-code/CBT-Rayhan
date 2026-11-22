@@ -1,9 +1,15 @@
 /* ===== Login · Two-column + Confirm ===== */
 .login-container {
   min-height: 100vh;
+  min-height: 100dvh;
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr;
   background: var(--bg);
+}
+@media (min-width: 901px) {
+  .login-container {
+    grid-template-columns: 1fr 1fr;
+  }
 }
 
 .login-brand-panel {
@@ -283,9 +289,12 @@
 }
 
 @media (max-width: 900px) {
-  .login-container { grid-template-columns: 1fr; }
   .login-brand-panel { display: none; }
-  .login-form-panel { min-height: 100vh; }
+  .login-form-panel {
+    min-height: 100vh;
+    min-height: 100dvh;
+    width: 100%;
+  }
 }
 @media (max-width: 560px) {
   .terms-cards { grid-template-columns: 1fr; }
