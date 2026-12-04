@@ -293,8 +293,9 @@ const EVENT_WEIGHTS = {
 };
 
 /**
- * Kirim sinyal aktivitas.
- * Coba Cloud Function dulu; jika belum di-deploy, tulis langsung ke RTDB + riskScore klien (demo).
+ * Tulis log + risk score ke Realtime Database (demo).
+ * Cloud Function sengaja tidak dipanggil sampai di-deploy + CORS/region benar,
+ * supaya console tidak penuh error CORS dari GitHub Pages.
  * Tidak mengirim isi soal atau clipboard.
  */
 export async function reportViolation(session, entry) {
@@ -308,21 +309,6 @@ export async function reportViolation(session, entry) {
     severity: entry.severity || null,
     questionLabel: entry.question?.questionLabel || null
   };
-
-  // Path A: Cloud Functions (produksi)
-  try {
-    await fbReady;
-    const { httpsCallable } = await import(
-      'https://www.gstatic.com/firebasejs/13.4.0/firebase-functions.js'
-    );
-    const { functions } = await import('../firebase/firebase.js');
-    const submitExamEvent = httpsCallable(functions, 'recordExamEvent');
-    const response = await submitExamEvent(payload);
-    return response.data;
-  } catch (err) {
-    // Path B: fallback demo — log + riskScore di RTDB
-    console.warn('[Monitor] CF recordExamEvent tidak tersedia, fallback RTDB:', err?.code || err?.message || err);
-  }
 
   try {
     await fbReady;
@@ -338,7 +324,6 @@ export async function reportViolation(session, entry) {
       source: 'browser_signal'
     });
 
-    // Baca riskScore saat ini lalu naikkan (best-effort, race possible — OK untuk demo)
     const sRef = ref(db, `sessions/${session.id}`);
     const snap = await get(sRef);
     const cur = snap.val() || {};
@@ -346,15 +331,16 @@ export async function reportViolation(session, entry) {
     let riskLevel = 'normal';
     if (riskScore >= 60) riskLevel = 'high';
     else if (riskScore >= 25) riskLevel = 'medium';
+
     await update(sRef, {
       riskScore,
       riskLevel,
       lastSecurityEventAt: serverTimestamp(),
       violationCount: (Number(cur.violationCount) || 0) + 1
     });
-    return { accepted: true, riskScore, riskLevel, fallback: true };
-  } catch (err2) {
-    console.warn('[Monitor] Fallback report gagal', err2);
+    return { accepted: true, riskScore, riskLevel };
+  } catch (err) {
+    console.warn('[Monitor] Gagal menulis log/risk ke RTDB', err);
     return null;
   }
 }
