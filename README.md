@@ -6,10 +6,14 @@ Simulasi Computer Based Test untuk sekolah. **Demo klien saja** — bukan sistem
 
 | Field | Nilai |
 |-------|--------|
-| NISN | `123456789` |
-| Password | `1234` |
+| Role | NISN | Password |
+|------|------|----------|
+| Peserta | `123456789` | `1234` |
+| Admin | `0124271702` | `R702` |
 
-Tombol **Isi otomatis akun demo** di halaman login mengisi field tersebut.
+Tombol **Isi otomatis akun demo** mengisi akun peserta.
+
+Admin memantau sesi lewat IndexedDB di browser yang sama (tab lain). Untuk pantau HP dari PC dibutuhkan server.
 
 ## Cara menjalankan
 
@@ -38,3 +42,33 @@ Ini **bukan** klaim “aman”. Validasi di browser dapat dilewati:
 - Ujian demo bisa diulang
 
 Untuk ujian sungguhan: kunci & skor di **server**, soal tanpa jawaban, token sesi, dan idealnya kiosk (Safe Exam Browser / Electron lockdown).
+
+## Firebase (Realtime Database)
+
+Monitoring lintas perangkat memakai Firebase.
+
+1. **Realtime Database** → Create database → salin URL ke `src/firebase/firebase.js` (`databaseURL`).
+2. **Authentication** → Sign-in method → **Anonymous** → Enable.
+3. **Rules** (contoh demo):
+
+```json
+{
+  "rules": {
+    "sessions": {
+      ".indexOn": ["nisn"],
+      ".read": "auth != null",
+      ".write": "auth != null"
+    },
+    "state": {
+      ".read": "auth != null",
+      ".write": "auth != null"
+    },
+    "logs": {
+      ".read": "auth != null",
+      ".write": "auth != null"
+    }
+  }
+}
+```
+
+Admin di laptop dapat memantau peserta di HP. Force close ditandai server (`online: false` + log `disconnected`).

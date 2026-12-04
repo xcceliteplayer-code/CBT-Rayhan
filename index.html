@@ -19,6 +19,7 @@
   <link rel="stylesheet" href="styles/login.css" />
   <link rel="stylesheet" href="styles/exam.css" />
   <link rel="stylesheet" href="styles/dashboard.css" />
+  <link rel="stylesheet" href="styles/admin.css" />
   <link rel="stylesheet" href="styles/responsive.css" />
 </head>
 <body>
@@ -285,6 +286,47 @@
         </div>
       </div>
     </div>
+
+
+    <!-- ADMIN -->
+    <section id="page-admin" class="page">
+      <div class="adm-wrap">
+        <header class="adm-header">
+          <div>
+            <h2>Dashboard Admin</h2>
+            <p class="adm-sub">Masuk sebagai <strong id="adm-name">Administrator</strong> · <span id="adm-updated">-</span></p>
+          </div>
+          <div class="adm-actions">
+            <button type="button" class="btn btn-sm btn-outline" id="adm-btn-reset">Reset data monitor</button>
+            <button type="button" class="btn btn-sm btn-danger" id="adm-btn-logout">Keluar</button>
+          </div>
+        </header>
+
+        <div class="adm-cards">
+          <div class="adm-card"><span class="adm-card-num" id="adm-count-active">0</span><span class="adm-card-label">Berjalan</span></div>
+          <div class="adm-card adm-card-warn"><span class="adm-card-num" id="adm-count-disconnected">0</span><span class="adm-card-label">Terputus (heartbeat berhenti)</span></div>
+          <div class="adm-card"><span class="adm-card-num" id="adm-count-finished">0</span><span class="adm-card-label">Selesai</span></div>
+          <div class="adm-card adm-card-bad"><span class="adm-card-num" id="adm-count-reopened">0</span><span class="adm-card-label">Pernah keluar tidak wajar</span></div>
+        </div>
+
+        <div class="adm-table-wrap">
+          <table class="adm-table">
+            <thead>
+              <tr>
+                <th>Peserta</th><th>Mapel</th><th>Status</th><th>Heartbeat terakhir</th>
+                <th>Terjawab</th><th>Pelanggaran</th><th>Keluar paksa</th>
+              </tr>
+            </thead>
+            <tbody id="adm-tbody"></tbody>
+          </table>
+        </div>
+
+        <section class="adm-log-panel">
+          <h3 id="adm-log-title">Log kejadian</h3>
+          <div id="adm-log"></div>
+        </section>
+      </div>
+    </section>
 
     <!-- RESULT -->
     <section id="page-result" class="page">

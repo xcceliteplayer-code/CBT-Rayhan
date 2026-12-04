@@ -2,7 +2,6 @@
  * Authentication module
  */
 import { get, STORES } from '../storage/db.js';
-import { DEMO_PARTICIPANT } from '../storage/seed.js';
 
 const MAX_ATTEMPTS = 5;
 const LOCK_DURATION_MS = 60_000;
@@ -49,13 +48,16 @@ export async function login(nisn, password) {
   }
 
   attempts = 0;
-  // Store session in sessionStorage
-  sessionStorage.setItem('cbt_session', JSON.stringify({
-    nisn: participant.nisn,
-    name: participant.name,
-    avatar: participant.avatar,
-    loginAt: Date.now()
-  }));
+  sessionStorage.setItem(
+    'cbt_session',
+    JSON.stringify({
+      nisn: participant.nisn,
+      name: participant.name,
+      avatar: participant.avatar,
+      role: participant.role || 'peserta',
+      loginAt: Date.now()
+    })
+  );
 
   return { ok: true, participant };
 }

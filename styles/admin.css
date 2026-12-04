@@ -1,0 +1,33 @@
+/* ===== Dashboard Admin ===== */
+.adm-wrap { max-width: 1100px; margin: 0 auto; padding: var(--space-5, 24px) var(--space-4, 16px); }
+.adm-header { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; }
+.adm-header h2 { margin: 0 0 4px; color: var(--text-strong); font-size: var(--fs-xl); }
+.adm-actions { display: flex; gap: 8px; }
+.adm-sub { color: var(--text-muted); font-size: var(--fs-xs); }
+.adm-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-bottom: 20px; }
+.adm-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: 4px; }
+.adm-card-num { font-size: 1.75rem; font-weight: 700; color: var(--text-strong); }
+.adm-card-label { font-size: var(--fs-sm); color: var(--text-muted); }
+.adm-card-warn .adm-card-num { color: var(--warning-strong); }
+.adm-card-bad .adm-card-num { color: var(--error-strong); }
+.adm-table-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow-x: auto; box-shadow: var(--shadow-sm); }
+.adm-table { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); color: var(--text); }
+.adm-table th { text-align: left; padding: 12px 14px; background: var(--primary-soft); color: var(--text-strong); font-weight: 600; white-space: nowrap; }
+.adm-table td { padding: 12px 14px; border-top: 1px solid var(--border); vertical-align: top; }
+.adm-row { cursor: pointer; }
+.adm-row:hover, .adm-row.selected { background: var(--primary-soft); }
+.adm-empty { padding: 20px; text-align: center; color: var(--text-muted); }
+.adm-pill { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: var(--fs-xs); font-weight: 600; white-space: nowrap; }
+.adm-pill-active { background: var(--success-soft); color: var(--success-strong); }
+.adm-pill-disconnected { background: var(--warning-soft); color: var(--warning-strong); }
+.adm-pill-interrupted, .adm-pill-warn { background: var(--error-soft); color: var(--error-strong); }
+.adm-pill-finished { background: var(--nav-idle); color: var(--text-strong); }
+.adm-log-panel { margin-top: 20px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; }
+.adm-log-panel h3 { margin: 0 0 12px; color: var(--text-strong); font-size: var(--fs-md); }
+#adm-log { max-height: 340px; overflow-y: auto; }
+.adm-log-item { display: flex; gap: 12px; padding: 8px 0; border-top: 1px solid var(--border); font-size: var(--fs-sm); color: var(--text); }
+.adm-log-item:first-child { border-top: none; }
+.adm-log-time { color: var(--text-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.adm-log-page_hide strong, .adm-log-unclean_exit strong { color: var(--error-strong); }
+.adm-log-tab_hidden strong, .adm-log-focus_lost strong, .adm-log-blur strong { color: var(--warning-strong); }
+.adm-log-tab_visible strong, .adm-log-submitted strong { color: var(--success-strong); }

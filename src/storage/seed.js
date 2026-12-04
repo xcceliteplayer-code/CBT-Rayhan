@@ -7,7 +7,17 @@ export const DEMO_PARTICIPANT = {
   nisn: '123456789',
   password: '1234',
   name: 'Peserta Demo',
-  avatar: 'PD'
+  avatar: 'PD',
+  role: 'peserta'
+};
+
+/** Akun admin */
+export const ADMIN_ACCOUNT = {
+  nisn: '0124271702',
+  password: 'R702',
+  name: 'Administrator',
+  avatar: 'AD',
+  role: 'admin'
 };
 
 /** Daftar ujian / mata pelajaran tersedia */
@@ -207,6 +217,7 @@ export async function seedDatabase() {
   await openDB();
 
   await put(STORES.participants, DEMO_PARTICIPANT);
+  await put(STORES.participants, ADMIN_ACCOUNT);
 
   for (const exam of DEMO_EXAMS) {
     await put(STORES.exams, exam);

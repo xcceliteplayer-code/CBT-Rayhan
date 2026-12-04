@@ -23,9 +23,18 @@ import {
   setProctorActive,
   setWarnCallback,
   getViolationCount,
-  setViolationCount
+  setViolationCount,
+  setLogCallback
 } from './proctor/proctor.js';
 import { DEMO_EXAMS, getExamById } from './storage/seed.js';
+import {
+  logEvent,
+  startHeartbeat,
+  stopHeartbeat,
+  attachExitListeners,
+  recoverUnfinishedSession
+} from './monitor/monitor.js';
+import { startAdminDashboard, stopAdminDashboard } from './admin/admin.js';
 
 
 // DOM helpers
@@ -80,15 +89,19 @@ async function init() {
   await seedDatabase();
   enableProctoring();
   setWarnCallback(onProctorWarning);
+  setLogCallback((entry) => logEvent(examSession, entry.event, entry.detail || ''));
+  attachExitListeners(() => examSession);
 
   const session = getSession();
   const examSess = loadSession();
 
-  if (session && examSess && examSess.status === 'active') {
-    // Resume exam
+  if (session && session.role === 'admin') {
+    showAdminPage(session);
+  } else if (session && examSess && examSess.status === 'active') {
     examSession = examSess;
     questions = getQuestions(examSession.examId);
     currentIndex = examSession.currentIndex || 0;
+    logEvent(examSession, 'resumed', 'Halaman dimuat ulang / sesi dilanjutkan');
     startExamUI(true);
   } else if (session) {
     showConfirmPage(session);
@@ -306,7 +319,37 @@ async function onLogin(e) {
   }
 
   errorEl.hidden = true;
+
+  if (result.participant.role === 'admin') {
+    showAdminPage(result.participant);
+    return;
+  }
+
+  const recovered = await recoverUnfinishedSession(result.participant.nisn);
+  if (recovered) {
+    examSession = recovered;
+    saveSession(examSession);
+    questions = getQuestions(examSession.examId);
+    currentIndex = examSession.currentIndex || 0;
+    showToast('Sesi sebelumnya belum selesai — ujian dilanjutkan', 'error');
+    startExamUI(true);
+    return;
+  }
+
   showConfirmPage(result.participant);
+}
+
+function showAdminPage(admin) {
+  document.title = 'Admin · CBT Demo';
+  showPage('page-admin');
+  startAdminDashboard(admin, {
+    onLogout: () => {
+      logout();
+      document.title = 'CBT Smart Exam · Demo Edition';
+      showPage('page-login');
+      $('#login-form')?.reset();
+    }
+  });
 }
 
 function showConfirmPage(participant) {
@@ -338,6 +381,8 @@ function updateConfirmExamInfo() {
 }
 
 function onLogout() {
+  stopHeartbeat();
+  stopAdminDashboard();
   setProctorActive(false);
   closeProctorWarning();
   logout();
@@ -401,6 +446,7 @@ function startExamUI(isResume) {
 
   setProctorActive(true);
   setViolationCount((examSession.violations || []).length);
+  startHeartbeat(examSession);
   requestFullscreen().catch(() => {});
 }
 
@@ -609,6 +655,7 @@ async function doFinish() {
   if (!examSession || examSession.status === 'finished') return;
   finishing = true;
 
+  stopHeartbeat();
   if (timer) timer.stop();
   setProctorActive(false);
   closeProctorWarning();
@@ -616,6 +663,8 @@ async function doFinish() {
 
   try {
     const result = await finishExam(examSession);
+    // tanpa await: jangan menahan halaman hasil kalau internet sedang putus
+    logEvent(examSession, 'submitted', `Nilai ${result.score} (${result.correct} benar)`);
     result.violations = getViolationCount();
     showResult(result);
   } finally {
@@ -686,6 +735,7 @@ function showResult(result) {
 
 
 function onBackHome() {
+  stopHeartbeat();
   setProctorActive(false);
   closeProctorWarning();
   clearExamSession();
