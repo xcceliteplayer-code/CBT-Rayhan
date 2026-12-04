@@ -72,3 +72,16 @@ Monitoring lintas perangkat memakai Firebase.
 ```
 
 Admin di laptop dapat memantau peserta di HP. Force close ditandai server (`online: false` + log `disconnected`).
+
+
+## User-Agent
+
+Aplikasi memeriksa User-Agent mengandung `manaijazahnya` (demo lab).
+Uji di browser biasa: DevTools → Network conditions → custom UA yang menyertakan string tersebut.
+
+## Proctor lanjutan
+
+- Tab/focus/fullscreen/clipboard (copy/cut/paste pada area soal)
+- Bunyi peringatan saat kembali ke tab
+- Risk score (bobot peristiwa) di RTDB; Cloud Function template di `functions/recordExamEvent.js`
+- Fallback tanpa CF: log + riskScore ditulis langsung ke Realtime Database

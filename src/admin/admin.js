@@ -44,6 +44,7 @@ let selectedSessionId = null;
 let unsubSessions = null;
 let unsubLogs = null;
 let tickId = null;
+let initialLogSnapshot = true;
 
 function esc(v) {
   return String(v ?? '').replace(/[&<>"']/g, (c) =>
@@ -91,6 +92,8 @@ function render() {
         <td>${st.key === 'finished' ? clock(s.finishedAt) : ago(s.heartbeatAt, now)}</td>
         <td>${s.answered || 0}/${s.totalQuestions || '?'}</td>
         <td>${s.violationCount || 0}</td>
+        <td><strong>${Number(s.riskScore || 0)}</strong>/100
+          ${s.riskLevel ? `<br><span class="adm-sub">${esc(s.riskLevel)}</span>` : ''}</td>
         <td>${reopened}</td>
       </tr>`;
   });
@@ -110,7 +113,7 @@ function render() {
   if (tbody) {
     tbody.innerHTML = rows.length
       ? rows.join('')
-      : '<tr><td colspan="7" class="adm-empty">Belum ada sesi ujian. Minta peserta login dan mulai ujian.</td></tr>';
+      : '<tr><td colspan="8" class="adm-empty">Belum ada sesi ujian. Minta peserta login dan mulai ujian.</td></tr>';
   }
 
   renderLogs();
@@ -142,6 +145,28 @@ function renderLogs() {
         )
         .join('')
     : '<p class="adm-empty">Belum ada kejadian tercatat.</p>';
+}
+
+function notifyAdmin(log) {
+  if (!log) return;
+  const labels = {
+    copy_question: 'Percobaan menyalin soal',
+    paste_answer: 'Percobaan menempel jawaban',
+    tab_hidden: 'Peserta meninggalkan tab',
+    fullscreen_exit: 'Peserta keluar fullscreen',
+    cut_question: 'Percobaan memotong soal',
+    print_attempt: 'Percobaan print'
+  };
+  const message = labels[log.event] || log.event;
+  console.warn('[ADMIN ALERT]', message, log);
+  if ('Notification' in window && Notification.permission === 'granted') {
+    try {
+      new Notification('CBT Smart Exam Alert', {
+        body: message,
+        tag: String(log.id || log.event)
+      });
+    } catch (_) {}
+  }
 }
 
 function selectSession(id) {
@@ -195,6 +220,10 @@ export async function startAdminDashboard(admin, { onLogout } = {}) {
     };
   }
 
+  if ('Notification' in window && Notification.permission === 'default') {
+    try { Notification.requestPermission(); } catch (_) {}
+  }
+
   render();
   await fbReady;
 
@@ -212,7 +241,7 @@ export async function startAdminDashboard(admin, { onLogout } = {}) {
     (err) => {
       const tb = $('#adm-tbody');
       if (tb) {
-        tb.innerHTML = `<tr><td colspan="7" class="adm-empty">Gagal membaca Firebase: ${esc(err.message)}. Cek Rules &amp; Anonymous Auth.</td></tr>`;
+        tb.innerHTML = `<tr><td colspan="8" class="adm-empty">Gagal membaca Firebase: ${esc(err.message)}. Cek Rules &amp; Anonymous Auth.</td></tr>`;
       }
     }
   );

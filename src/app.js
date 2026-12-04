@@ -24,7 +24,8 @@ import {
   setWarnCallback,
   getViolationCount,
   setViolationCount,
-  setLogCallback
+  setLogCallback,
+  primeAudio
 } from './proctor/proctor.js';
 import { DEMO_EXAMS, getExamById } from './storage/seed.js';
 import {
@@ -32,7 +33,8 @@ import {
   startHeartbeat,
   stopHeartbeat,
   attachExitListeners,
-  recoverUnfinishedSession
+  recoverUnfinishedSession,
+  reportViolation
 } from './monitor/monitor.js';
 import { startAdminDashboard, stopAdminDashboard } from './admin/admin.js';
 
@@ -52,6 +54,22 @@ let examSession = null;
 let questions = [];
 let currentIndex = 0;
 let timer = null;
+
+const REQUIRED_UA = 'manaijazahnya';
+
+function checkUserAgent() {
+  const ua = navigator.userAgent || '';
+  const ok = ua.toLowerCase().includes(REQUIRED_UA.toLowerCase());
+  if (!ok) {
+    const block = document.getElementById('ua-block');
+    const appEl = document.getElementById('app');
+    if (block) block.hidden = false;
+    if (appEl) appEl.hidden = true;
+    document.body.style.overflow = 'hidden';
+    return false;
+  }
+  return true;
+}
 
 let examFontSize = 17; // px
 
@@ -84,12 +102,18 @@ function restorePrefs() {
 
 // ========== INIT ==========
 async function init() {
+  if (!checkUserAgent()) return;
   restorePrefs();
 
   await seedDatabase();
   enableProctoring();
   setWarnCallback(onProctorWarning);
-  setLogCallback((entry) => logEvent(examSession, entry.event, entry.detail || ''));
+  setLogCallback((entry) => {
+    if (!examSession) return;
+    reportViolation(examSession, entry).catch((error) => {
+      console.error('[Proctor] Event upload failed:', error);
+    });
+  });
   attachExitListeners(() => examSession);
 
   const session = getSession();
@@ -400,6 +424,9 @@ function onStartExam() {
   const session = getSession();
   if (!session) return;
 
+  // Inisialisasi audio via gesture user (jangan await agar fullscreen tetap dari interaksi yang sama)
+  primeAudio();
+
   const examId = $('#exam-select')?.value || DEMO_EXAMS[0].id;
   examSession = createSession(session, examId);
   questions = getQuestions(examId);
@@ -513,6 +540,7 @@ function renderQuestion() {
   const q = questions[currentIndex];
   if (!q) return;
 
+  document.documentElement.dataset.currentQuestionId = String(q.id || '');
   $('#q-number').textContent = `Soal ${q.number} dari ${questions.length}`;
   $('#question-text').textContent = q.text;
   const body = $('#question-body');
